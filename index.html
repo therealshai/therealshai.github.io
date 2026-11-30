@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>shaista's corner</title>
+<meta name="description" content="Syed Shaista Tabassum: backend, data and applied AI engineer in Bengaluru. Books, cafés, and a ginger cat." />
+<meta property="og:title" content="shaista's corner" />
+<meta property="og:description" content="Backend, data and applied AI engineer in Bengaluru." />
+<meta property="og:image" content="assets/banner.svg" />
+<link rel="icon" href="assets/icon-ghost.svg" type="image/svg+xml" />
+<style>
+@font-face{font-family:"Press Start 2P";src:url(fonts/press-start-2p-latin-400-normal.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(fonts/pixelify-sans-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+:root{
+  --bg:#fbf5e9; --dot:#efe4cf; --card:#fffaf1; --ink:#3b3530; --soft:#6d625a;
+  --sage:#8fae84; --sage-d:#5f7f58; --sage-l:#c5d9b8; --pink:#f4b6b0; --pink-d:#e0877f;
+  --butter:#f6d98a; --sky:#bfe0e6; --blue:#8db4d9; --lilac:#c9b6e4;
+  --px:4px;
+}
+html[data-theme="night"]{
+  --bg:#232a43; --dot:#2c3452; --card:#2f3757; --ink:#f3ead8; --soft:#c9c1b3;
+  --sage-l:#4b6146; --pink:#8a5560; --butter:#8a7440; --sky:#3d5a73;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background-color:var(--bg);
+  background-image:radial-gradient(var(--dot) 1.5px, transparent 1.5px);
+  background-size:16px 16px;
+  font:400 19px/1.6 "Pixelify Sans", ui-monospace, monospace;
+  -webkit-font-smoothing:none; transition:background-color .3s, color .3s;
+}
+img{image-rendering:pixelated}
+a{color:inherit}
+.wrap{max-width:880px; margin:0 auto; padding:0 20px}
+h1,h2,h3,.pixel{font-family:"Press Start 2P", monospace; font-weight:400; line-height:1.5}
+h2{font-size:15px; margin:0 0 18px; display:flex; align-items:center; gap:10px}
+h2::before{content:""; width:12px; height:12px; background:var(--pink-d); box-shadow:4px 4px 0 var(--ink)}
+p{margin:0 0 14px}
+
+/* pixel box: cut corners + hard shadow */
+.box{
+  position:relative; background:var(--card); padding:22px 24px;
+  box-shadow:
+    0 calc(var(--px)*-1) 0 0 var(--ink),
+    0 var(--px) 0 0 var(--ink),
+    calc(var(--px)*-1) 0 0 0 var(--ink),
+    var(--px) 0 0 0 var(--ink),
+    calc(var(--px)*2) calc(var(--px)*2) 0 0 rgba(59,53,48,.18);
+  margin:4px 4px 0;
+}
+
+/* nav */
+nav{position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:4px solid var(--ink)}
+nav .wrap{display:flex; align-items:center; gap:18px; height:56px}
+nav .logo{font-family:"Press Start 2P"; font-size:12px; text-decoration:none; margin-right:auto; white-space:nowrap}
+nav .links a{font-size:17px; text-decoration:none; padding:2px 4px}
+nav .links a:hover{background:var(--butter)}
+.toggle{
+  font:12px "Press Start 2P"; color:var(--ink); background:var(--butter); border:0; cursor:pointer;
+  padding:8px 10px; box-shadow:0 -3px 0 var(--ink),0 3px 0 var(--ink),-3px 0 0 var(--ink),3px 0 0 var(--ink);
+}
+.toggle:active{transform:translateY(2px)}
+
+section{margin:56px 0}
+
+/* hero */
+.hero{margin-top:32px}
+.scene{position:relative; line-height:0}
+.scene img{width:100%; height:auto; display:block}
+.cat-btn{
+  position:absolute; left:69.5%; top:67%; width:9%; height:18%;
+  background:transparent; border:0; cursor:pointer; padding:0;
+}
+.cat-btn:focus-visible{outline:3px dashed var(--pink-d); outline-offset:2px}
+.bubble{
+  position:absolute; left:62%; top:50%; line-height:1.2;
+  font:11px "Press Start 2P"; color:#3b3530; background:#fffaf1; padding:8px 10px;
+  box-shadow:0 -3px 0 #3b3530,0 3px 0 #3b3530,-3px 0 0 #3b3530,3px 0 0 #3b3530;
+  opacity:0; transform:translateY(6px); transition:opacity .15s, transform .15s steps(3); pointer-events:none;
+}
+.bubble.show{opacity:1; transform:none}
+.heart{position:absolute; width:12px; height:12px; pointer-events:none; animation:float 1s steps(6) forwards}
+.heart::before{content:""; position:absolute; width:4px; height:4px; background:transparent;
+  box-shadow:4px 0 0 #e0877f, 12px 0 0 #e0877f, 0 4px 0 #e0877f, 4px 4px 0 #e0877f, 8px 4px 0 #e0877f, 12px 4px 0 #e0877f, 16px 4px 0 #e0877f,
+  4px 8px 0 #e0877f, 8px 8px 0 #e0877f, 12px 8px 0 #e0877f, 8px 12px 0 #e0877f}
+@keyframes float{to{transform:translateY(-48px); opacity:0}}
+.pets{font:10px "Press Start 2P"; color:var(--soft); margin-top:12px; text-align:right}
+
+.buttons{display:flex; flex-wrap:wrap; gap:14px; margin-top:22px}
+.btn{
+  font:12px "Press Start 2P"; text-decoration:none; color:#3b3530; padding:12px 14px; display:inline-block;
+  box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),6px 6px 0 var(--ink);
+  margin:4px; transition:transform .05s;
+}
+.btn:hover{transform:translate(-2px,-2px)}
+.btn:active{transform:translate(4px,4px); box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}
+.b1{background:#c5d9b8}.b2{background:#f6d98a}.b3{background:#bfe0e6}.b4{background:#f4b6b0}
+
+/* now list */
+ul.px{list-style:none; padding:0; margin:0}
+ul.px li{position:relative; padding-left:26px; margin-bottom:10px}
+ul.px li::before{content:""; position:absolute; left:2px; top:10px; width:8px; height:8px; background:var(--sage)}
+
+/* projects */
+.grid{display:grid; grid-template-columns:repeat(2,1fr); gap:28px 24px}
+.proj{display:flex; flex-direction:column}
+.proj .icon{width:64px; height:56px; margin-bottom:10px}
+.proj h3{font-size:12px; margin:0 0 10px}
+.proj p{font-size:17px; color:var(--soft); flex:1}
+.tags{display:flex; flex-wrap:wrap; gap:8px}
+.tag{font-size:14px; background:var(--sage-l); padding:0 8px}
+
+/* log */
+.log{position:relative; padding-left:34px}
+.log::before{content:""; position:absolute; left:10px; top:6px; bottom:6px; width:4px;
+  background:repeating-linear-gradient(var(--ink) 0 8px, transparent 8px 14px)}
+.entry{position:relative; margin-bottom:22px}
+.entry::before{content:""; position:absolute; left:-30px; top:6px; width:16px; height:16px; background:var(--butter);
+  box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink)}
+.entry .when{font:10px "Press Start 2P"; color:var(--soft)}
+.entry .what{font-weight:700; font-size:19px}
+.entry p{font-size:17px; color:var(--soft); margin:2px 0 0}
+
+.art{width:100%; height:auto; display:block}
+.quote{font:12px/1.8 "Press Start 2P"; text-align:center; margin:30px 0 6px}
+.quote + p{text-align:center; color:var(--soft)}
+
+footer{margin:70px 0 50px; text-align:center}
+footer img{max-width:100%; height:auto}
+footer small{display:block; margin-top:14px; color:var(--soft); font-size:15px}
+
+@media (max-width:680px){
+  body{font-size:17px}
+  nav .links{display:none}
+  .grid{grid-template-columns:1fr}
+  .btn{font-size:10px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">shaista's corner</a>
+    <div class="links">
+      <a href="#about">about</a>
+      <a href="#made">made</a>
+      <a href="#log">log</a>
+      <a href="#shelf">shelf</a>
+    </div>
+    <button class="toggle" id="toggle" aria-label="Switch between day and night">night</button>
+  </div>
+</nav>
+
+<main class="wrap" id="top">
+  <section class="hero">
+    <div class="box" style="padding:12px">
+      <div class="scene">
+        <img id="banner" src="assets/banner.svg" alt="hi, I'm Shaista. Backend, data and applied AI, Bengaluru, India. A little pixel bookshop with a ginger cat sitting outside." width="960" height="288" />
+        <button class="cat-btn" id="cat" aria-label="Pet the cat"></button>
+        <div class="bubble" id="bubble" aria-live="polite">mrrp!</div>
+      </div>
+    </div>
+    <div class="pets" id="pets">psst, you can pet the cat</div>
+    <div class="buttons">
+      <a class="btn b1" href="https://www.linkedin.com/in/syed-shaista-tabassum/">linkedin</a>
+      <a class="btn b2" href="assets/resume.pdf">résumé</a>
+      <a class="btn b3" href="https://github.com/therealshai">github</a>
+      <a class="btn b4" href="mailto:sshai4020@gmail.com">say hi</a>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>about</h2>
+    <div class="box">
+      <p>I'm a software engineer at Navikenz in Bengaluru. I mostly write Python: FastAPI services, data pipelines, and the code that sits between an LLM and a database that needs the data to actually be right.</p>
+      <p>The thing I'm proudest of so far is small and unglamorous. Our LLM enrichment service was slow and kept returning answers in slightly different shapes, so nothing downstream could trust it. I moved it to structured outputs. It passed every UAT case and has been running in production since.</p>
+      <p style="margin:0">I like understanding a problem before I touch the code, and I'm happiest when I get to follow something from the first client call all the way to the release.</p>
+    </div>
+  </section>
+
+  <section id="now">
+    <h2>on my desk right now</h2>
+    <div class="box">
+      <ul class="px">
+        <li>APIs that clean up and enrich exhibitor data with LLMs and D&amp;B before it goes into Salesforce</li>
+        <li>A Python + Apex pipeline on the Salesforce Bulk API, plus the dedup logic that stops it from creating the same company three times</li>
+        <li>Master data validation APIs on Reltio, with FastAPI and PostgreSQL</li>
+        <li style="margin:0">Learning: Postgres internals, data modelling, the maths under classical ML, and system design for data-heavy apps</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="made">
+    <h2>things I've made</h2>
+    <div class="grid">
+      <div class="box proj">
+        <img class="icon" src="assets/icon-xray.svg" alt="" />
+        <h3>pneumonia detection</h3>
+        <p>I fine-tuned EfficientNet-B0 on chest X-rays as an early screening aid for places without easy access to a radiologist, then served it with FastAPI and React on Azure.</p>
+        <div class="tags"><span class="tag">EfficientNet-B0</span><span class="tag">FastAPI</span><span class="tag">React</span><span class="tag">Azure</span></div>
+      </div>
+      <div class="box proj">
+        <img class="icon" src="assets/icon-db.svg" alt="" />
+        <h3><a href="https://github.com/therealshai/postgresql-mastery">postgresql mastery</a></h3>
+        <p>My notebook for learning Postgres properly: modelling, indexes, transactions, and working out why a query is slow.</p>
+        <div class="tags"><span class="tag">PostgreSQL</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="box proj">
+        <img class="icon" src="assets/icon-ghost.svg" alt="" />
+        <h3>ghost data still exists</h3>
+        <p>A hackathon project. When you ask a company to delete your data, is it really gone from every system? We built checks to find out.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">data validation</span><span class="tag">audits</span></div>
+      </div>
+      <div class="box proj">
+        <img class="icon" src="assets/icon-cal.svg" alt="" />
+        <h3>teams scheduling assistant</h3>
+        <p>A work proof of concept: type a plain-language request in MS Teams and it books the meeting. It runs a quantized Phi-3 Mini on-device, so nothing leaves the laptop.</p>
+        <div class="tags"><span class="tag">Phi-3 Mini</span><span class="tag">FastAPI</span><span class="tag">Teams SDK</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="log">
+    <h2>so far</h2>
+    <div class="box">
+      <div class="log">
+        <div class="entry">
+          <div class="when">OCT 2025 - NOW</div>
+          <div class="what">Software Engineer, Navikenz</div>
+          <p>Backend services, LLM data enrichment, data quality and Salesforce integration for an enterprise client.</p>
+        </div>
+        <div class="entry">
+          <div class="when">MAR - OCT 2025</div>
+          <div class="what">Software Engineer Intern, Navikenz</div>
+          <p>Where I learned what production actually means.</p>
+        </div>
+        <div class="entry" style="margin:0">
+          <div class="when">2021 - 2025</div>
+          <div class="what">B.Tech, Information Science and Engineering</div>
+          <p>Jain University, Bengaluru.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="shelf">
+    <h2>off screen</h2>
+    <img class="art" src="assets/bookshelf.svg" alt="On my nightstand: Designing Data-Intensive Applications by Martin Kleppmann, Hands-On Machine Learning by Aurélien Géron, The Ocean Would Paint Me Blue by Zoulfa Katouh, and More Days at the Morisaki Bookshop by Satoshi Yagisawa." />
+    <div style="height:24px"></div>
+    <img class="art" src="assets/hobbies.svg" alt="Off screen: books, cafés, dancing, travel and art." />
+    <p style="margin-top:22px">Away from the keyboard I'm usually reading, hunting for a new café or a tiny bookshop, dancing, or planning the next trip.</p>
+    <div class="quote">fake it till you make it.</div>
+    <p>To me that just means starting before I feel ready.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <img src="assets/footer.svg" alt="A ginger cat napping. Thanks for stopping by." width="450" height="108" />
+  <small>hand-placed pixels, Bengaluru</small>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('toggle'), banner=document.getElementById('banner');
+  function store(k,v){try{ if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v);}catch(e){return null}}
+  function apply(t){
+    root.setAttribute('data-theme',t);
+    banner.src = t==='night' ? 'assets/banner-night.svg' : 'assets/banner.svg';
+    btn.textContent = t==='night' ? 'day' : 'night';
+  }
+  var saved=store('theme');
+  var t = saved || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day');
+  apply(t);
+  btn.addEventListener('click',function(){ t = t==='night'?'day':'night'; apply(t); store('theme',t); });
+
+  var cat=document.getElementById('cat'), bubble=document.getElementById('bubble'), pets=document.getElementById('pets');
+  var lines=['mrrp!','prrr...','more pls','*slow blink*','mew.','ok one more'];
+  var n=parseInt(store('pets')||'0',10)||0, timer;
+  function label(){ if(n) pets.textContent = 'cat has been petted ' + n + (n===1?' time':' times'); }
+  label();
+  cat.addEventListener('click',function(e){
+    n++; store('pets',n); label();
+    bubble.textContent = lines[Math.floor(Math.random()*lines.length)];
+    bubble.classList.add('show'); clearTimeout(timer);
+    timer=setTimeout(function(){bubble.classList.remove('show')},1400);
+    var scene=cat.parentNode, h=document.createElement('span'); h.className='heart';
+    h.style.left=(cat.offsetLeft + cat.offsetWidth/2 - 8 + (Math.random()*24-12))+'px';
+    h.style.top=(cat.offsetTop - 6)+'px';
+    scene.appendChild(h); setTimeout(function(){h.remove()},1000);
+  });
+})();
+</script>
+</body>
+</html>
