@@ -226,7 +226,7 @@ def banner(night=False):
     # cat on the pavement
     cat(c, 168, G - 11, S)
     # text block
-    c.text(10, 8, "hi, i'm", txt, "bold", S)
+    c.text(10, 7, "hi, i'm", txt, "body", S, scale=2)
     c.text(12, 22, "SHAISTA", PINK_D, "big", S, scale=2)
     c.text(10, 20, "SHAISTA", txt, "big", S, scale=2)
     c.text(10, 40, "backend + data + applied ai", sub, "body", S)
@@ -257,25 +257,26 @@ MUG = [
 
 def bookshelf():
     stack = [
-        ("DESIGNING DATA-INTENSIVE APPLICATIONS", SAGE, CREAM, 6),
-        ("HANDS-ON MACHINE LEARNING", BLUE, INK, 2),
-        ("THE OCEAN WOULD PAINT ME BLUE", PINK_D, CREAM, 8),
-        ("MORE DAYS AT THE MORISAKI BOOKSHOP", BUTTER, INK, 4),
+        ("Designing Data-Intensive Applications", SAGE, CREAM, 6),
+        ("Hands-On Machine Learning", BLUE, INK, 2),
+        ("The Ocean Would Paint Me Blue", PINK_D, CREAM, 8),
+        ("More Days at the Morisaki Bookshop", BUTTER, INK, 4),
     ]
-    widths = [text_box(t, "tiny")[1] + 14 for t, *_ in stack]
+    widths = [text_box(t, "body")[1] + 14 for t, *_ in stack]
     right = max(x + w for (_, _, _, x), w in zip(stack, widths)) + 6
-    W, H = right + 44, 64
+    W, H = right + 44, 58
     c = Canvas(W, H)
     c.frame(0, 0, W, H, CREAM, INK)
-    c.text(8, 7, "on my nightstand", INK, "bold")
-    y = 20
+    tw = c.text(8, 7, "on my nightstand", INK, "body")
+    c.hline(8, 14, tw, PINK_D)
+    y = 18
     for (title, col, tcol, x0), bw in zip(stack, widths):
         x0 += 6
         c.rect(x0, y, bw, 9, col)
         c.hline(x0, y, bw, INK); c.hline(x0, y + 8, bw, INK)
         c.vline(x0 - 1, y + 1, 7, INK); c.vline(x0 + bw, y + 1, 7, INK)
         c.vline(x0 + 3, y + 1, 7, INK)
-        c.text(x0 + 7, y + 2, title, tcol, "tiny")
+        c.text(x0 + 7, y + 2, title, tcol, "body")
         y += 8
     shelf_y = y + 1
     c.rect(4, shelf_y, W - 8, 3, WOOD)
@@ -403,13 +404,13 @@ def hobbies():
 
 # ---------- buttons ----------
 def button(label, fill, fg=INK):
-    pts, tw = text_box(label, "bold")
-    W, H = tw + 16, 16
+    pts, tw = text_box(label, "body")
+    W, H = tw * 2 + 16, 18
     c = Canvas(W, H)
     c.frame(1, 1, W - 1, H - 1, INK, INK)       # shadow
     c.frame(0, 0, W - 1, H - 1, fill, INK)
     c.hline(2, 1, W - 5, WHITE)                  # highlight
-    c.text(7, 4, label, fg, "bold")
+    c.text(7, 4, label, fg, "body", scale=2)
     return c.svg(2, "", label)
 
 
@@ -424,8 +425,8 @@ def footer():
     c.hline(4, 32, 30, "#e2d2b3")
     for cls, (x, y, s) in zip(("zz", "zz2", "zz3"), [(24, 14, "z"), (29, 9, "z"), (34, 4, "Z")]):
         c.text(x, y + 1, s, SAGE_D, "body", c.new_layer(cls))
-    c.text(46, 12, "thanks for", INK, "bold")
-    c.text(46, 22, "stopping by", INK, "bold")
+    c.text(46, 8, "thanks for", INK, "body", scale=2)
+    c.text(46, 21, "stopping by", INK, "body", scale=2)
     return c.svg(3, ANIM_CSS, "A ginger cat napping. Thanks for stopping by.")
 
 
